@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviation Explorer - Descubra Maravilhas Ocultas</title>
+    <meta name="description" content="Explore destinos de luxo, viagens em jatos privados e a mais nova tecnologia de drones. A Aviation Explorer revela rotas escondidas e histórias da aviação moderna.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Poppins (600, 700) & Inter (400, 500) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'base': '#F7F9FC',
+                        'primary': '#0F172A', // Slate-900
+                        'secondary': '#475569', // Slate-600
+                        'surface': '#FFFFFF',
+                        'accent': {
+                            'sky': '#7CC5FF',
+                            'tech': '#6FE3D6',
+                            'gold': '#D4AF37'
+                        }
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'heading': ['Poppins', 'sans-serif'],
+                    },
+                    lineHeight: {
+                        'loose': '1.65',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05)',
+                        'soft-hover': '0 15px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.08)',
+                    },
+                    transitionTimingFunction: {
+                        'out-expo': 'cubic-bezier(0.19, 1, 0.22, 1)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Estilos para a barra de scroll (opcional, mas premium) */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background-color: #F7F9FC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #CBD5E1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: #94A3B8;
+        }
+        
+        /* Classe para o header com scroll */
+        .header-scrolled {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+        }
+
+        /* Classe para a pill ativa */
+        .pill-active {
+            background-color: #EAF4FF; /* Equivalente a accent-sky/20 */
+            color: #0F172A;
+            border-color: #BFDEFF;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body class="bg-base text-primary font-sans antialiased leading-loose">
+
+    <!-- Wrapper da Aplicação -->
+    <div id="app">
+
+        <!-- ===== Header ===== -->
+        <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+            <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegação principal">
+                <div class="flex justify-between items-center h-20">
+                    
+                    <!-- Logo -->
+                    <a href="#" class="font-heading text-2xl font-bold text-primary">
+                        Aviation Explorer
+                    </a>
+                    
+                    <!-- Navegação Desktop -->
+                    <div class="hidden lg:flex lg:gap-8">
+                        <a href="#destinos" class="text-secondary font-medium hover:text-primary transition-colors">Destinos</a>
+                        <a href="#historias" class="text-secondary font-medium hover:text-primary transition-colors">Histórias</a>
+                        <a href="#" class="text-secondary font-medium hover:text-primary transition-colors">Drones</a>
+                        <a href="#" class="text-secondary font-medium hover:text-primary transition-colors">Sobre</a>
+                        <a href="#" class="text-secondary font-medium hover:text-primary transition-colors">Ajuda</a>
+                    </div>
+                    
+                    <!-- Ações Desktop -->
+                    <div class="hidden lg:flex items-center gap-6">
+                        <button aria-label="Buscar" class="text-secondary hover:text-primary">
+                            <i data-lucide="search" class="w-5 h-5"></i>
+                        </button>
+                        <button aria-label="Mudar idioma" class="text-secondary hover:text-primary">
+                            <i data-lucide="globe" class="w-5 h-5"></i>
+                        </button>
+                        <a href="#" class="text-secondary font-medium hover:text-primary transition-colors">Login</a>
+                        <a href="#" class="px-5 py-2.5 rounded-lg bg-primary text-white font-medium text-sm shadow-sm hover:bg-opacity-90 transition-all">
+                            Entrar
+                        </a>
+                    </div>
+                    
+                    <!-- Botão Menu Mobile -->
+                    <div class="lg:hidden flex items-center gap-4">
+                        <a href="#" class="px-4 py-2 rounded-lg bg-primary text-white font-medium text-sm shadow-sm hover:bg-opacity-90 transition-all">
+                            Sign in
+                        </a>
+                        <button id="menu-btn" aria-label="Abrir menu" class="text-primary">
+                            <i data-lucide="menu" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </nav>
+            
+            <!-- Menu Mobile (Oculto por padrão) -->
+            <div id="mobile-menu" class="hidden lg:hidden bg-surface shadow-xl absolute top-20 left-0 right-0 py-4">
+                <div class="flex flex-col space-y-4 px-5">
+                    <a href="#destinos" class="text-secondary font-medium hover:text-primary transition-colors">Destinos</a>
+                    <a href="#historias" class="text-secondary font-medium hover:text-primary transition-colors">Histórias</a>
+                    <a href="#" class="text-secondary font-medium hover:text-primary transition-colors">Drones</a>
+                    <a href="#" class="text-secondary font-medium hover:text-primary transition-colors">Sobre</a>
+                    <a href="#" class="text-secondary font-medium hover:text-primary transition-colors">Ajuda</a>
+                    <hr class="border-slate-200">
+                    <a href="#" class="text-secondary font-medium hover:text-primary transition-colors">Login</a>
+                    <button aria-label="Buscar" class="flex items-center gap-2 text-secondary hover:text-primary">
+                        <i data-lucide="search" class="w-5 h-5"></i> Buscar
+                    </button>
+                    <button aria-label="Mudar idioma" class="flex items-center gap-2 text-secondary hover:text-primary">
+                        <i data-lucide="globe" class="w-5 h-5"></i> Idioma
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===== Main Content ===== -->
+        <main>
+
+            <!-- ===== Hero Section ===== -->
+            <section id="hero" class="relative bg-surface pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+                <!-- Watermark do Mapa -->
+                <div class="absolute inset-0 z-0 opacity-10">
+                    <svg width="100%" height="100%" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="#475569" d="M1000 250V0H0v250c0 137.5 112.5 250 250 250h500c137.5 0 250-112.5 250-250z" opacity="0.1"/>
+                        <path fill="#475569" d="M990 245c0 132.2-107.8 240-240 240H250c-132.2 0-240-107.8-240-240V10C10 4.5 14.5 0 20 0h960c5.5 0 10 4.5 10 10v235z M450 150c0-27.5-22.5-50-50-50s-50 22.5-50 50 22.5 50 50 50 50-22.5 50-50zM300 150c0-27.5-22.5-50-50-50s-50 22.5-50 50 22.5 50 50 50 50-22.5 50-50zM600 150c0-27.5-22.5-50-50-50s-50 22.5-50 50 22.5 50 50 50 50-22.5 50-50zM750 150c0-27.5-22.5-50-50-50s-50 22.5-50 50 22.5 50 50 50 50-22.5 50-50zM450 300c0-27.5-22.5-50-50-50s-50 22.5-50 50 22.5 50 50 50 50-22.5 50-50zM300 300c0-27.5-22.5-50-50-50s-50 22.5-50 50 22.5 50 50 50 50-22.5 50-50zM600 300c0-27.5-22.5-50-50-50s-50 22.5-50 50 22.5 50 50 50 50-22.5 50-50zM750 300c0-27.5-22.5-50-50-50s-50 22.5-50 50 22.5 50 50 50 50-22.5 50-50zM150 225c0-27.5-22.5-50-50-50s-50 22.5-50 50 22.5 50 50 50 50-22.5 50-50zM900 225c0-27.5-22.5-50-50-50s-50 22.5-50 50 22.5 50 50 50 50-22.5 50-50z" />
+                    </svg>
+                </div>
+                
+                <!-- Cards/Fotos Fantasma (Desktop) -->
+                <div class="absolute inset-0 z-0 hidden lg:block">
+                    <img src="https://placehold.co/400x300/E0F2FE/FFFFFF?text=Jato+Moderno" alt="Interior de um jato executivo moderno" class="absolute top-1/4 left-[5%] w-48 rounded-lg shadow-soft opacity-60 -rotate-6 transform-gpu transition-all duration-500 hover:opacity-100 hover:rotate-0 hover:scale-105">
+                    <img src="https://placehold.co/400x300/CFFAFE/FFFFFF?text=Drone+Urbano" alt="Drone sobrevoando uma cidade ao entardecer" class="absolute top-1/2 right-[8%] w-56 rounded-lg shadow-soft opacity-60 rotate-3 transform-gpu transition-all duration-500 hover:opacity-100 hover:rotate-0 hover:scale-105">
+                    <img src="https://placehold.co/400x300/E0E7FF/FFFFFF?text=Cockpit+Hi-Tech" alt="Cockpit de um avião de luxo" class="absolute bottom-1/4 left-[20%] w-40 rounded-lg shadow-soft opacity-60 rotate-2 transform-gpu transition-all duration-500 hover:opacity-100 hover:rotate-0 hover:scale-105">
+                </div>
+
+                <!-- Conteúdo do Hero -->
+                <div class="relative z-10 max-w-4xl mx-auto text-center px-4">
+                    <h1 class="font-heading text-4xl leading-tight sm:text-5xl lg:text-6xl font-bold text-primary">
+                        Encontre as <span class="text-accent-sky">Maravilhas Ocultas</span> do Mundo
+                    </h1>
+                    <p class="mt-6 text-lg text-secondary max-w-2xl mx-auto">
+                        Encontre momentos raros e rotas pouco exploradas a partir do céu. De jatos executivos a drones de última geração, transforme cada viagem em uma memória digna de hangar.
+                    </p>
+                    <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="#" class="inline-block px-8 py-3.5 rounded-lg bg-accent-sky text-primary font-bold shadow-lg shadow-accent-sky/20 hover:shadow-xl hover:bg-opacity-90 transition-all transform hover:-translate-y-0.5">
+                            Planejar minha rota
+                        </a>
+                        <a href="#destinos" class="inline-block px-8 py-3.5 rounded-lg border border-slate-300 text-secondary font-medium bg-surface/50 hover:bg-surface hover:border-slate-400 hover:shadow-soft transition-all">
+                            Explorar destinos
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== Top Destinations Section ===== -->
+            <section id="destinos" class="py-16 lg:py-24 bg-base">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-2xl mx-auto text-center lg:mx-0 lg:text-left">
+                        <h2 class="font-heading text-3xl lg:text-4xl font-bold text-primary">Nossos Principais Destinos</h2>
+                        <p class="mt-4 text-lg text-secondary">Rotas selecionadas por nossa equipe, combinando luxo, aventura e permissões de voo inovadoras.</p>
+                    </div>
+
+                    <!-- Filtro Pills -->
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <button class="filter-pill pill-active px-4 py-1.5 rounded-full text-sm font-medium border border-transparent transition-all duration-200">Popular</button>
+                        <button class="filter-pill bg-surface border border-slate-200 text-secondary hover:border-slate-300 hover:text-primary px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200">Urbano</button>
+                        <button class="filter-pill bg-surface border border-slate-200 text-secondary hover:border-slate-300 hover:text-primary px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200">Costa</button>
+                        <button class="filter-pill bg-surface border border-slate-200 text-secondary hover:border-slate-300 hover:text-primary px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200">Aventura & Nordic</button>
+                        <button class="filter-pill bg-surface border border-slate-200 text-secondary hover:border-slate-300 hover:text-primary px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200">Drones-friendly</button>
+                    </div>
+
+                    <!-- Grid / Carrossel de Destinos -->
+                    <div classs="mt-12">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                            
+                            <!-- Card 1: Zermatt -->
+                            <a href="#" class="group block bg-surface rounded-lg shadow-soft overflow-hidden transition-all duration-300 ease-out-expo hover:shadow-soft-hover hover:-translate-y-1 hover:scale-[1.02]">
+                                <div class="relative overflow-hidden">
+                                    <img class="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://placehold.co/600x375/A8D5E2/0F172A?text=Zermatt" alt="Vista aérea dos Alpes Suíços em Zermatt ao amanhecer.">
+                                    <span class="absolute top-4 left-4 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent-tech/20 text-accent-tech ring-1 ring-inset ring-accent-tech/30">
+                                        <i data-lucide="drone" class="w-3.5 h-3.5"></i>
+                                        Drone Friendly
+                                    </span>
+                                </div>
+                                <div class="p-5">
+                                    <h3 class="font-heading text-lg font-semibold text-primary">Zermatt — Swiss Alps</h3>
+                                    <p class="text-secondary text-sm mt-1">Suíça</p>
+                                </div>
+                            </a>
+
+                            <!-- Card 2: Dubai -->
+                            <a href="#" class="group block bg-surface rounded-lg shadow-soft overflow-hidden transition-all duration-300 ease-out-expo hover:shadow-soft-hover hover:-translate-y-1 hover:scale-[1.02]">
+                                <img class="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://placehold.co/600x375/F2E8C9/0F172A?text=Dubai" alt="Skyline de Dubai com corredores aéreos urbanos destacados.">
+                                <div class="p-5">
+                                    <h3 class="font-heading text-lg font-semibold text-primary">Dubai — Urban Corridor</h3>
+                                    <p class="text-secondary text-sm mt-1">EAU</p>
+                                </div>
+                            </a>
+
+                            <!-- Card 3: Gold Coast -->
+                            <a href="#" class="group block bg-surface rounded-lg shadow-soft overflow-hidden transition-all duration-300 ease-out-expo hover:shadow-soft-hover hover:-translate-y-1 hover:scale-[1.02]">
+                                <div class="relative overflow-hidden">
+                                    <img class="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://placehold.co/600x375/FFDDAA/0F172A?text=Gold+Coast" alt="Vista aérea da Gold Coast, Austrália, ao nascer do sol.">
+                                    <span class="absolute top-4 left-4 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent-tech/20 text-accent-tech ring-1 ring-inset ring-accent-tech/30">
+                                        <i data-lucide="drone" class="w-3.5 h-3.5"></i>
+                                        Drone Friendly
+                                    </span>
+                                </div>
+                                <div class="p-5">
+                                    <h3 class="font-heading text-lg font-semibold text-primary">Gold Coast — Sunrise</h3>
+                                    <p class="text-secondary text-sm mt-1">Austrália</p>
+                                </div>
+                            </a>
+
+                            <!-- Card 4: Patagônia -->
+                            <a href="#" class="group block bg-surface rounded-lg shadow-soft overflow-hidden transition-all duration-300 ease-out-expo hover:shadow-soft-hover hover:-translate-y-1 hover:scale-[1.02]">
+                                <img class="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://placehold.co/600x375/B4D4E9/0F172A?text=Patagônia" alt="Geleira na Patagônia vista de um jato executivo.">
+                                <div class="p-5">
+                                    <h3 class="font-heading text-lg font-semibold text-primary">Patagônia — Glaciers</h3>
+                                    <p class="text-secondary text-sm mt-1">Chile</p>
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+                    
+                    <div class="mt-12 text-center">
+                        <a href="#" class="inline-block px-7 py-3 rounded-lg border border-slate-300 text-secondary font-medium bg-surface/50 hover:bg-surface hover:border-slate-400 hover:shadow-soft transition-all">
+                            Explorar todos os destinos
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== Latest Stories Section ===== -->
+            <section id="historias" class="py-16 lg:py-24 bg-surface">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-2xl mx-auto text-center lg:mx-0 lg:text-left">
+                        <h2 class="font-heading text-3xl lg:text-4xl font-bold text-primary">Histórias Recentes</h2>
+                        <p class="mt-4 text-lg text-secondary">Insights, notícias e tendências do mundo da aviação executiva e de drones.</p>
+                    </div>
+
+                    <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+                        
+                        <!-- Destaque Principal -->
+                        <article class="group">
+                            <a href="#" class="block overflow-hidden rounded-lg shadow-soft">
+                                <img src="https://placehold.co/800x450/6FE3D6/0F172A?text=Planejamento+Urbano" alt="Drone mapeando uma área urbana para planejamento de voo seguro." class="w-full aspect-video object-cover transition-transform duration-300 group-hover:scale-105">
+                            </a>
+                            <div class="mt-5">
+                                <div class="flex items-center gap-4 text-sm text-secondary">
+                                    <span class="font-semibold text-accent-gold">Tecnologia Drone</span>
+                                    <span class="opacity-50">|</span>
+                                    <time datetime="2025-06-01">01 Jun, 2025</time>
+                                    <span>•</span>
+                                    <span>6 min de leitura</span>
+                                </div>
+                                <a href="#">
+                                    <h3 class="mt-3 font-heading text-2xl lg:text-3xl font-semibold text-primary group-hover:text-accent-sky transition-colors">
+                                        Planejando sobrevoos urbanos com segurança
+                                    </h3>
+                                </a>
+                                <p class="mt-4 text-secondary">
+                                    Navegar em corredores aéreos urbanos exige mais do que apenas um bom equipamento. Exploramos os novos regulamentos e softwares de IA que estão tornando os voos em cidades mais seguros.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- Lista de Histórias Secundárias -->
+                        <div class="flex flex-col gap-8 lg:gap-10">
+                            
+                            <!-- Story 1 -->
+                            <article class="group flex gap-5 items-start">
+                                <a href="#" class="block w-24 h-24 lg:w-28 lg:h-28 rounded-md overflow-hidden shadow-soft flex-shrink-0">
+                                    <img src="https://placehold.co/200x200/FADCB3/0F172A?text=G700+Cabin" alt="Interior da cabine luxuosa do Gulfstream G700." class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+                                </a>
+                                <div>
+                                    <span class="text-xs font-semibold text-accent-gold">Cabines & Lifestyle</span>
+                                    <a href="#">
+                                        <h4 class="mt-1 font-heading text-base lg:text-lg font-semibold text-primary group-hover:text-accent-sky transition-colors">
+                                            Como é voar no novo Gulfstream G700
+                                        </h4>
+                                    </a>
+                                    <p class="mt-1 text-sm text-secondary leading-normal hidden sm:block">
+                                        Uma análise da ergonomia, conectividade e o luxo silencioso que definem a nova era...
+                                    </p>
+                                </div>
+                            </article>
+                            
+                            <!-- Story 2 -->
+                            <article class="group flex gap-5 items-start">
+                                <a href="#" class="block w-24 h-24 lg:w-28 lg:h-28 rounded-md overflow-hidden shadow-soft flex-shrink-0">
+                                    <img src="https://placehold.co/200x200/C5E1FF/0F172A?text=Euro+Corridors" alt="Mapa de corredores aéreos discretos sobre a Europa." class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+                                </a>
+                                <div>
+                                    <span class="text-xs font-semibold text-accent-gold">Rotas VIP</span>
+                                    <a href="#">
+                                        <h4 class="mt-1 font-heading text-base lg:text-lg font-semibold text-primary group-hover:text-accent-sky transition-colors">
+                                            Corredores aéreos discretos na Europa
+                                        </h4>
+                                    </a>
+                                    <p class="mt-1 text-sm text-secondary leading-normal hidden sm:block">
+                                        Evitando o tráfego comum: como os aeroportos secundários estão se tornando...
+                                    </p>
+                                </div>
+                            </article>
+
+                            <!-- Story 3 (Exemplo adicional) -->
+                            <article class="group flex gap-5 items-start">
+                                <a href="#" class="block w-24 h-24 lg:w-28 lg:h-28 rounded-md overflow-hidden shadow-soft flex-shrink-0">
+                                    <img src="https://placehold.co/200x200/D4E1F1/0F172A?text=Segurança" alt="Piloto realizando checagem de segurança." class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+                                </a>
+                                <div>
+                                    <span class="text-xs font-semibold text-accent-gold">Operação & Segurança</span>
+                                    <a href="#">
+                                        <h4 class="mt-1 font-heading text-base lg:text-lg font-semibold text-primary group-hover:text-accent-sky transition-colors">
+                                            O checklist pré-voo que você não pode ignorar
+                                        </h4>
+                                    </a>
+                                    <p class="mt-1 text-sm text-secondary leading-normal hidden sm:block">
+                                        Além do básico: 3 verificações de sistema que pilotos de drone e jato...
+                                    </p>
+                                </div>
+                            </article>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== Trekker's Highlights Section ===== -->
+            <section id="highlights" class="py-16 lg:py-24 bg-base">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-2xl mx-auto text-center">
+                        <h2 class="font-heading text-3xl lg:text-4xl font-bold text-primary">Destaques do Spotter</h2>
+                        <p class="mt-4 text-lg text-secondary">Nossa comunidade captura a aviação de ângulos únicos. Veja os destaques deste mês.</p>
+                    </div>
+
+                    <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                        
+                        <!-- Perfil do Spotter -->
+                        <div class="bg-surface p-8 rounded-lg shadow-soft text-center lg:sticky lg:top-32">
+                            <img src="https://placehold.co/120x120/FED7AA/0F172A?text=MA" alt="Avatar de Maria Angélica" class="w-24 h-24 rounded-full mx-auto shadow-md">
+                            <h3 class="mt-5 font-heading text-xl font-semibold text-primary">Maria Angélica</h3>
+                            <div class="mt-2 flex justify-center items-center gap-1 text-accent-gold">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current opacity-50"></i>
+                                <span class="ml-1 text-sm text-secondary font-medium">(4.9)</span>
+                            </div>
+                            <p class="mt-4 text-sm text-secondary leading-relaxed">
+                                "Pilota de drones e spotter de jatos. 120+ horas de filmagens aéreas."
+                            </p>
+                            <a href="#" class="mt-6 inline-block w-full px-7 py-3 rounded-lg border border-slate-300 text-secondary font-medium bg-surface/50 hover:bg-surface hover:border-slate-400 hover:shadow-soft transition-all">
+                                Ver diário de bordo
+                            </a>
+                        </div>
+                        
+                        <!-- Mídia do Spotter -->
+                        <div class="lg:col-span-2 space-y-8">
+                            <!-- Card de Vídeo -->
+                            <a href="#" class="group block relative aspect-video rounded-lg shadow-soft overflow-hidden transition-all duration-300 ease-out-expo hover:shadow-soft-hover hover:-translate-y-1 hover:scale-[1.02]">
+                                <img src="https://placehold.co/800x450/B2D7EF/0F172A?text=Tour+no+Hangar" alt="Tour em vídeo de um hangar de jatos executivos." class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                                    <div class="w-16 h-16 lg:w-20 lg:h-20 rounded-full bg-white/30 backdrop-blur-sm flex items-center justify-center text-white transition-all duration-300 group-hover:bg-white/50 group-hover:scale-110">
+                                        <i data-lucide="play" class="w-8 h-8 lg:w-10 lg:h-10 fill-white ml-1"></i>
+                                    </div>
+                                </div>
+                                <div class="absolute bottom-0 left-0 p-5">
+                                    <h4 class="font-heading text-xl lg:text-2xl font-semibold text-white shadow-black/50 [text-shadow:_0_1px_3px_rgb(0_0_0_/_30%)]">Tour pelo Hangar de Jatos</h4>
+                                </div>
+                            </a>
+
+                            <!-- Card de Galeria -->
+                            <a href="#" class="group block relative aspect-video rounded-lg shadow-soft overflow-hidden transition-all duration-300 ease-out-expo hover:shadow-soft-hover hover:-translate-y-1 hover:scale-[1.02]">
+                                <img src="https://placehold.co/800x450/E1E9F4/0F172A?text=Galeria+Aérea" alt="Galeria de fotos aéreas de litorais." class="w-full h-full object-cover">
+                                <div class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/30 backdrop-blur-sm flex items-center justify-center text-white transition-all duration-300">
+                                    <i data-lucide="images" class="w-5 h-5"></i>
+                                </div>
+                                <div class="absolute bottom-0 left-0 p-5">
+                                    <h4 class="font-heading text-xl lg:text-2xl font-semibold text-white shadow-black/50 [text-shadow:_0_1px_3px_rgb(0_0_0_/_30%)]">Galeria: Litoral Italiano</h4>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== Newsletter CTA Section ===== -->
+            <section id="newsletter" class="py-16 lg:py-24 bg-surface">
+                <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="font-heading text-3xl lg:text-4xl font-bold text-primary">
+                        Receba inspiração aérea direto no seu inbox
+                    </h2>
+                    <p class="mt-4 text-lg text-secondary max-w-xl mx-auto">
+                        Novas rotas, dicas de tecnologia e os destaques da nossa comunidade de spotters, quinzenalmente.
+                    </p>
+                    <form class="mt-10 flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+                        <label for="email" class="sr-only">Seu e-mail</label>
+                        <input type="email" id="email" name="email" required
+                               class="flex-grow w-full px-5 py-3.5 rounded-lg border border-slate-300 bg-base focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent-sky focus:border-accent-sky transition-all"
+                               placeholder="seu.email@exemplo.com">
+                        <button type="submit"
+                                class="px-7 py-3.5 rounded-lg bg-primary text-white font-medium shadow-sm hover:bg-opacity-90 transition-all transform hover:-translate-y-0.5">
+                            Inscrever
+                        </button>
+                    </form>
+                    <p class="mt-5 text-xs text-secondary max-w-md mx-auto">
+                        Ao se inscrever, você concorda com nossos Termos de Uso e Política de Privacidade. Respeitamos sua caixa de entrada, sem spam.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ===== Footer ===== -->
+        <footer class="bg-primary text-slate-300 pt-16 pb-12" aria-labelledby="footer-heading">
+            <h2 id="footer-heading" class="sr-only">Rodapé</h2>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-10">
+                    
+                    <!-- Col 1: Logo & Social -->
+                    <div class="col-span-2">
+                        <a href="#" class="font-heading text-2xl font-bold text-white">
+                            Aviation Explorer
+                        </a>
+                        <p class="mt-4 text-sm max-w-xs">
+                            Conectando o luxo dos céus com a inovação no solo.
+                        </p>
+                        <div class="mt-6 flex gap-5">
+                            <a href="#" aria-label="Nossa página no X (Twitter)" class="text-slate-400 hover:text-white transition-colors">
+                                <i data-lucide="twitter" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" aria-label="Nossa página no Instagram" class="text-slate-400 hover:text-white transition-colors">
+                                <i data-lucide="instagram" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" aria-label="Nossa página no LinkedIn" class="text-slate-400 hover:text-white transition-colors">
+                                <i data-lucide="linkedin" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" aria-label="Nosso canal no Youtube" class="text-slate-400 hover:text-white transition-colors">
+                                <i data-lucide="youtube" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Col 2: Viagens -->
+                    <div>
+                        <h5 class="font-heading text-sm font-semibold text-white tracking-wider uppercase">Viagens</h5>
+                        <ul class="mt-4 space-y-3">
+                            <li><a href="#" class="text-sm hover:text-white transition-colors">Jatos Executivos</a></li>
+                            <li><a href="#" class="text-sm hover:text-white transition-colors">Rotas Populares</a></li>
+                            <li><a href="#" class="text-sm hover:text-white transition-colors">Fretamento</a></li>
+                            <li><a href="#" class="text-sm hover:text-white transition-colors">Lounges VIP</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Col 3: Drones -->
+                    <div>
+                        <h5 class="font-heading text-sm font-semibold text-white tracking-wider uppercase">Drones</h5>
+                        <ul class="mt-4 space-y-3">
+                            <li><a href="#" class="text-sm hover:text-white transition-colors">Rotas Urbanas</a></li>
+                            <li><a href="#" class="text-sm hover:text-white transition-colors">Equipamentos</a></li>
+                            <li><a href="#" class="text-sm hover:text-white transition-colors">Regulamentação</a></li>
+                            <li><a href="#" class="text-sm hover:text-white transition-colors">Fotografia Aérea</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Col 4: Recursos -->
+                    <div>
+                        <h5 class="font-heading text-sm font-semibold text-white tracking-wider uppercase">Recursos</h5>
+                        <ul class="mt-4 space-y-3">
+                            <li><a href="#" class="text-sm hover:text-white transition-colors">Blog (Histórias)</a></li>
+                            <li><a href="#" class="text-sm hover:text-white transition-colors">Diários de Bordo</a></li>
+                            <li><a href="#" class="text-sm hover:text-white transition-colors">Comunidade</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Col 5: Suporte -->
+                    <div>
+                        <h5 class="font-heading text-sm font-semibold text-white tracking-wider uppercase">Suporte</h5>
+                        <ul class="mt-4 space-y-3">
+                            <li><a href="#" class="text-sm hover:text-white transition-colors">Sobre Nós</a></li>
+                            <li><a href="#" class="text-sm hover:text-white transition-colors">Ajuda (FAQ)</a></li>
+                            <li><a href="#" class="text-sm hover:text-white transition-colors">Contato</a></li>
+                            <li><a href="#" class="text-sm hover:text-white transition-colors">Carreiras</a></li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- Linha Legal -->
+                <div class="mt-12 border-t border-slate-700 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p class="text-sm text-slate-400">
+                        &copy; 2025 Aviation Explorer. Todos os direitos reservados.
+                    </p>
+                    <div class="flex gap-6 text-sm text-slate-400">
+                        <a href="#" class="hover:text-white transition-colors">Termos de Uso</a>
+                        <a href="#" class="hover:text-white transition-colors">Privacidade</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div> <!-- Fim do #app wrapper -->
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            // Inicializa ícones Lucide
+            lucide.createIcons();
+            
+            // --- Script do Header com Scroll ---
+            const header = document.getElementById('main-header');
+            const onScroll = () => {
+                if (window.scrollY > 10) {
+                    header.classList.add('header-scrolled');
+                } else {
+                    header.classList.remove('header-scrolled');
+                }
+            };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll(); // Executa na carga para o caso da página recarregar com scroll
+
+            // --- Script do Menu Mobile ---
+            const menuButton = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (menuButton && mobileMenu) {
+                menuButton.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    mobileMenu.classList.toggle('hidden');
+                    
+                    // Muda o ícone (Menu/X)
+                    const icon = menuButton.querySelector('i');
+                    if (isHidden) {
+                        icon.setAttribute('data-lucide', 'x');
+                    } else {
+                        icon.setAttribute('data-lucide', 'menu');
+                    }
+                    lucide.createIcons(); // Recria o ícone
+                });
+            }
+            
+            // --- Script das Pills (Filtro) ---
+            const pills = document.querySelectorAll('.filter-pill');
+            if (pills.length > 0) {
+                pills.forEach(pill => {
+                    pill.addEventListener('click', (e) => {
+                        // Remove a classe ativa de todas
+                        pills.forEach(p => p.classList.remove('pill-active'));
+                        // Adiciona a classe ativa na clicada
+                        e.currentTarget.classList.add('pill-active');
+                    });
+                });
+            }
+
+        });
+    </script>
+
+</body>
+</html>
+
